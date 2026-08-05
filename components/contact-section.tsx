@@ -1,7 +1,8 @@
-import Image from 'next/image'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
-import { ContactForm } from '@/components/contact-form'
+import Image from "next/image";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
 import contactInfo from "@/public/data/contact-info";
+import Link from "next/link";
 
 const details = [
   {
@@ -33,13 +34,13 @@ export function ContactSection() {
     <section id="contact" className="bg-background">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.14em] text-brand uppercase">Contact</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl">
+          <p className="text-brand text-xs font-semibold tracking-[0.14em] uppercase">Contact</p>
+          <h2 className="text-foreground mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Talk to our team
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-pretty text-muted-foreground">
-            Visit our branch or send us a message and one of our specialists will respond during
-            business hours.
+          <p className="text-muted-foreground mt-4 text-base leading-relaxed text-pretty">
+            Visit our branch or send us a message and one of our specialists will respond during business
+            hours.
           </p>
         </div>
 
@@ -47,25 +48,22 @@ export function ContactSection() {
           <div className="grid content-start gap-5">
             <ul className="grid gap-4 sm:grid-cols-2">
               {details.map((detail) => (
-                <li
-                  key={detail.label}
-                  className="rounded-2xl border border-border bg-card p-5 shadow-sm"
-                >
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <li key={detail.label} className="border-border bg-card rounded-2xl border p-5 shadow-sm">
+                  <span className="bg-brand-soft text-brand inline-flex size-10 items-center justify-center rounded-xl">
                     <detail.icon className="size-5" />
                   </span>
-                  <p className="mt-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  <p className="text-muted-foreground mt-4 text-xs font-semibold tracking-wide uppercase">
                     {detail.label}
                   </p>
                   {detail.href ? (
-                    <a
+                    <Link
                       href={detail.href}
-                      className="mt-1 block text-sm font-semibold text-card-foreground hover:text-primary"
+                      className="text-card-foreground hover:text-primary mt-1 block text-sm font-semibold"
                     >
                       {detail.value}
-                    </a>
+                    </Link>
                   ) : (
-                    <p className="mt-1 text-sm leading-relaxed font-semibold text-card-foreground">
+                    <p className="text-card-foreground mt-1 text-sm leading-relaxed font-semibold">
                       {detail.value}
                     </p>
                   )}
@@ -73,7 +71,7 @@ export function ContactSection() {
               ))}
             </ul>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-secondary">
+            <div className="border-border bg-secondary overflow-hidden rounded-2xl border">
               <Image
                 src="/images/office-map.png"
                 alt="Map showing the ALNAQEEB branch location on King Fahd Road, Riyadh"
@@ -81,18 +79,16 @@ export function ContactSection() {
                 height={675}
                 className="h-56 w-full object-cover"
               />
-              <div className="flex items-center justify-between gap-3 border-t border-border bg-card px-5 py-4">
-                <p className="text-sm font-medium text-card-foreground">
-                  {contactInfo.address}
-                </p>
-                <span className="text-xs font-semibold text-primary">View directions</span>
+              <div className="border-border bg-card flex items-center justify-between gap-3 border-t px-5 py-4">
+                <p className="text-card-foreground text-sm font-medium">{contactInfo.address}</p>
+                <span className="text-primary text-xs font-semibold">View directions</span>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-            <h3 className="text-lg font-semibold text-card-foreground">Send us a message</h3>
-            <p className="mt-1 mb-6 text-sm text-muted-foreground">
+          <div className="border-border bg-card rounded-2xl border p-6 shadow-sm sm:p-8">
+            <h3 className="text-card-foreground text-lg font-semibold">Send us a message</h3>
+            <p className="text-muted-foreground mt-1 mb-6 text-sm">
               We typically reply within one business day.
             </p>
             <ContactForm />
@@ -100,5 +96,5 @@ export function ContactSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

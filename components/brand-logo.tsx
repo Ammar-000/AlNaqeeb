@@ -1,10 +1,11 @@
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground',
+        "bg-primary text-primary-foreground inline-flex size-10 items-center justify-center rounded-xl",
         className,
       )}
       aria-hidden="true"
@@ -25,25 +26,23 @@ export function BrandMark({ className }: { className?: string }) {
         />
       </svg>
     </span>
-  )
+  );
 }
 
 export function BrandLogo({ className }: { className?: string }) {
   return (
-    <a
+    <Link
       href="#home"
-      className={cn('flex items-center gap-3 rounded-xl', className)}
+      className={cn("flex items-center gap-3 rounded-xl", className)}
       aria-label="ALNAQEEB for Exchange and Transfer, back to top"
     >
       <BrandMark />
       <span className="flex flex-col leading-none">
-        <span className="text-sm font-extrabold tracking-tight text-foreground sm:text-base">
-          ALNAQEEB
-        </span>
-        <span className="mt-0.5 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase sm:text-[11px]">
+        <span className="text-foreground text-sm font-extrabold tracking-tight sm:text-base">ALNAQEEB</span>
+        <span className="text-muted-foreground mt-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-[11px]">
           Exchange &amp; Transfer
         </span>
       </span>
-    </a>
-  )
+    </Link>
+  );
 }

@@ -1,17 +1,12 @@
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
-export function AppStoreButton({
-  className,
-  href = '#app',
-}: {
-  className?: string
-  href?: string
-}) {
+export function AppStoreButton({ className, href = "#app" }: { className?: string; href?: string }) {
   return (
-    <a
+    <Link
       href={href}
       className={cn(
-        'inline-flex h-13 items-center gap-3 rounded-xl bg-primary px-5 text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none',
+        "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/40 inline-flex h-13 items-center gap-3 rounded-xl px-5 shadow-sm transition-colors focus-visible:ring-3 focus-visible:outline-none",
         className,
       )}
     >
@@ -22,6 +17,6 @@ export function AppStoreButton({
         <span className="text-[10px] font-medium tracking-wide opacity-90">Download on the</span>
         <span className="mt-1 text-base font-semibold">App Store</span>
       </span>
-    </a>
-  )
+    </Link>
+  );
 }

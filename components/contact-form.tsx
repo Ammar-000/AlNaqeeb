@@ -1,15 +1,15 @@
-'use client'
+"use client";
 
-import { useActionState } from 'react'
-import { submitContactForm, type ContactFormState } from '@/app/actions'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { useActionState } from "react";
+import { submitContactForm, type ContactFormState } from "@/app/actions";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
-const initialState: ContactFormState = { status: 'idle', message: '' }
+const initialState: ContactFormState = { status: "idle", message: "" };
 
 export function ContactForm() {
-  const [state, formAction, pending] = useActionState(submitContactForm, initialState)
+  const [state, formAction, pending] = useActionState(submitContactForm, initialState);
 
   return (
     <form action={formAction} className="grid gap-5">
@@ -32,13 +32,7 @@ export function ContactForm() {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="phone">Phone number</Label>
-          <Input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            className="h-11 rounded-xl"
-          />
+          <Input id="phone" name="phone" type="tel" autoComplete="tel" className="h-11 rounded-xl" />
         </div>
       </div>
 
@@ -57,21 +51,21 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+        className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold transition-colors disabled:opacity-60"
       >
-        {pending ? 'Sending…' : 'Send Enquiry'}
+        {pending ? "Sending…" : "Send Enquiry"}
       </button>
 
       <p
         aria-live="polite"
         className={
-          state.status === 'error'
-            ? 'text-sm leading-relaxed font-medium text-destructive'
-            : 'text-sm leading-relaxed font-medium text-brand'
+          state.status === "error"
+            ? "text-destructive text-sm leading-relaxed font-medium"
+            : "text-brand text-sm leading-relaxed font-medium"
         }
       >
-        {state.message || '\u00A0'}
+        {state.message || "\u00A0"}
       </p>
     </form>
-  )
+  );
 }
