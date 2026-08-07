@@ -6,7 +6,7 @@ import { ServicesSection } from "@/components/services-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TrustIndicators } from "@/components/trust-indicators";
-import { WhyChooseUs } from "@/components/why-choose-us";
+import { WhyChooseUs } from "@/components/why-choose-us"; 
 
 export default function Page() {
   return (
